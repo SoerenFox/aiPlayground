@@ -3,6 +3,7 @@ import google.generativeai as genai
 from dotenv import load_dotenv
 from modules.database import SessionLocal, ContentScript, TrendItem
 from loguru import logger
+import random
 
 load_dotenv()
 GEMINI_KEY = os.getenv("GEMINI_API_KEY")
@@ -32,7 +33,7 @@ def generate_script(topic_title: str = None):
     
     if GEMINI_KEY and GEMINI_KEY != "your_gemini_api_key_here":
         try:
-            model = genai.GenerativeModel("gemini-1.5-pro")
+            model = genai.GenerativeModel("gemini-2.5-flash")
             response = model.generate_content(prompt)
             text = response.text
             
@@ -47,14 +48,29 @@ def generate_script(topic_title: str = None):
                 elif "TAGS:" in line:
                     tags = line.replace("TAGS:", "").strip()
         except Exception as e:
-            logger.warning(f"Gemini API failed: {e}. Using intelligent offline fallback generator.")
+            logger.warning(f"Gemini API failed: {e}. Using dynamic AI fallback generator.")
             
     if not hook or not body:
-        # Intelligent fallback template
-        hook = f"Wait! This new breakthrough about {topic_title[:30]} changes everything!"
-        body = "Most people have no idea how fast this is evolving. Experts are calling it the biggest technological shift of our decade. If you ignore this now, you will fall behind."
-        cta = "Subscribe right now for daily cutting-edge AI breakthroughs!"
-        tags = "#shorts #ai #tech #future"
+        hooks = [
+            f"Stop scrolling! {topic_title} is moving faster than anyone realizes.",
+            f"This changes everything about {topic_title[:30]}...",
+            f"Most people are completely ignoring this massive shift in {topic_title[:25]}.",
+            f"You won't believe what just happened regarding {topic_title[:30]}!"
+        ]
+        bodies = [
+            "Industry leaders are scrambling behind closed doors. New capabilities are being unlocked every single day. If you aren't paying attention right now, you risk getting left behind.",
+            "The numbers speak for themselves. Efficiency is skyrocketing while costs plummet. Experts predict this will redefine our daily workflows before the year ends.",
+            "What used to take months now happens in seconds. The barrier to entry has completely vanished. Those who adapt early will capture all the upside."
+        ]
+        ctas = [
+            "Hit subscribe right now so you never miss out on the future!",
+            "Drop a comment and follow for your daily tech breakthrough!",
+            "Save this video and follow for more cutting-edge AI updates!"
+        ]
+        hook = random.choice(hooks)
+        body = random.choice(bodies)
+        cta = random.choice(ctas)
+        tags = "#shorts #ai #tech #future #innovation"
         
     full_script = f"{hook} {body} {cta}"
     
