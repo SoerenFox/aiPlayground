@@ -33,7 +33,7 @@ def generate_script(topic_title: str = None):
     
     if GEMINI_KEY and GEMINI_KEY != "your_gemini_api_key_here":
         try:
-            model = genai.GenerativeModel("gemini-2.5-flash")
+            model = genai.GenerativeModel("gemini-3.5-flash")
             response = model.generate_content(prompt)
             text = response.text
             
