@@ -11,9 +11,8 @@ def main():
     # 0. Initialize Database
     init_db()
     
-    # 1. Run Trend Scanner (Module 1)
-    trends = scan_reddit()
-    top_topic = trends[0]["title"] if trends else "The Future of Autonomous AI Agents"
+    # 1. Run Trend Scanner (Module 1) - returns a random top trending topic title
+    top_topic = scan_reddit()
     
     # 2. Run Script Generator (Module 2)
     script_data = generate_script(top_topic)
@@ -26,3 +25,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
