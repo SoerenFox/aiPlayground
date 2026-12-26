@@ -32,12 +32,11 @@ def generate_script(topic_title: str = None):
     
     if GEMINI_KEY and GEMINI_KEY != "your_gemini_api_key_here":
         try:
-            model = genai.GenerativeModel("gemini-1.5-flash")
+            model = genai.GenerativeModel("gemini-1.5-pro")
             response = model.generate_content(prompt)
             text = response.text
             
             lines = text.split("\n")
-            current_section = None
             for line in lines:
                 if "HOOK:" in line:
                     hook = line.replace("HOOK:", "").strip()

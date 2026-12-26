@@ -1,8 +1,9 @@
 import os
 import asyncio
 import edge_tts
-from moviepy import TextClip, ColorClip, CompositeVideoClip, AudioFileClip
+from moviepy import TextClip, ColorClip, CompositeVideoClip, AudioFileClip, VideoFileClip
 from modules.database import SessionLocal, ContentScript, VideoProduction
+from modules.production.stock_fetcher import fetch_pixabay_video
 from loguru import logger
 
 TEMP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../temp")
@@ -37,8 +38,27 @@ def render_video(script_id: int = None):
     audio_clip = AudioFileClip(audio_path)
     duration = audio_clip.duration + 0.5
     
-    # Create dark cinematic background (9:16 vertical for Shorts/TikTok)
-    bg_clip = ColorClip(size=(1080, 1920), color=(15, 23, 42)).with_duration(duration)
+    # Try fetching Pixabay stock video background
+    stock_video_path = os.path.join(TEMP_DIR, "stock_bg.mp4")
+    downloaded_stock = fetch_pixabay_video(query=script.title, output_path=stock_video_path)
+    
+    bg_clip = None
+    if downloaded_stock and os.path.exists(downloaded_stock):
+        try:
+            bg_clip = VideoFileClip(downloaded_stock).without_audio()
+            if bg_clip.duration < duration:
+                loops = int(duration // bg_clip.duration) + 1
+                from moviepy import concatenate_videoclips
+                bg_clip = concatenate_videoclips([bg_clip] * loops)
+            bg_clip = bg_clip.subclipped(0, duration)
+            bg_clip = bg_clip.resized(height=1920)
+            logger.info("Using Pixabay stock video background successfully.")
+        except Exception as e:
+            logger.warning(f"Failed to process stock video clip ({e}), falling back to cinematic color background.")
+            bg_clip = None
+            
+    if not bg_clip:
+        bg_clip = ColorClip(size=(1080, 1920), color=(15, 23, 42)).with_duration(duration)
     
     # Create Title/Hook text overlay (MoviePy 2.x compatible)
     try:
@@ -54,7 +74,7 @@ def render_video(script_id: int = None):
         
         video = CompositeVideoClip([bg_clip, txt_clip])
     except Exception as e:
-        logger.warning(f"TextClip failed ({e}), rendering clean background video.")
+        logger.warning(f"TextClip failed ({e}), rendering background video without text.")
         video = bg_clip
         
     video = video.with_audio(audio_clip)
@@ -72,7 +92,6 @@ def render_video(script_id: int = None):
         logger=None
     )
     
-    # Close clips
     audio_clip.close()
     video.close()
     
