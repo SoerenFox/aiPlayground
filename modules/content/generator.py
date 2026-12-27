@@ -16,18 +16,16 @@ def generate_script(topic_title: str = None):
         trend = session.query(TrendItem.title).all()
         topic_title = random.choice(trend)[0] if trend else "Why Artificial Intelligence is Rewriting the Rules of Human Creativity"
     
-    logger.info(f"Generating 60-90s detailed, non-AI tech script for: '{topic_title}'")
+    logger.info(f"Generating 80-100s extended non-AI tech script for: '{topic_title}'")
     
     prompt = f"""
-    You are an expert investigative tech journalist and elite short-form video creator.
-    Write a dense, highly informative, fact-packed script about: "{topic_title}".
-    STRICT RULE: Absolutely NO mention of Artificial Intelligence, AI, ChatGPT, OpenAI, or LLMs. Focus purely on hardware, physics, quantum computing, aerospace, robotics, or advanced materials.
-    
-    DURATION REQUIREMENTS: Target word count: 260 to 320 words (continuous 65-80s voiceover).
+    You are an expert investigative tech journalist. Write an oversized, dense, fact-packed script about: "{topic_title}".
+    STRICT RULE: Absolutely NO mention of Artificial Intelligence, AI, ChatGPT, OpenAI, or LLMs. Focus on hardware, physics, quantum, aerospace, robotics.
+    Target word count: 320 to 380 words (75 to 90 seconds continuous voiceover).
     
     Structure your response strictly with these headers:
     HOOK: (Punchy attention grabber, max 15 words)
-    BODY: (Deep informational breakdown with 5 concrete technical facts or statistics across 8-10 dense sentences)
+    BODY: (Deep informational breakdown with 7 concrete technical facts across 12-14 dense sentences)
     CTA: (Engaging call to action)
     TAGS: (Comma separated hashtags #shorts #technology #physics #engineering)
     """
