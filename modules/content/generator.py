@@ -16,22 +16,21 @@ def generate_script(topic_title: str = None):
         trend = session.query(TrendItem.title).all()
         topic_title = random.choice(trend)[0] if trend else "Why Artificial Intelligence is Rewriting the Rules of Human Creativity"
     
-    logger.info(f"Generating deep, information-dense 60-90s YouTube Short script for: '{topic_title}'")
+    logger.info(f"Generating balanced viral + information-dense script for: '{topic_title}'")
     
     prompt = f"""
-    You are an expert investigative tech journalist and elite short-form video creator.
-    Write a dense, highly informative, fact-packed 70 to 90-second script about: "{topic_title}".
+    You are a master viral short-form creator (YouTube Shorts / TikTok) who balances high-retention hooks with extreme educational depth.
+    Write a 75 to 90-second script about: "{topic_title}".
     
-    CRITICAL REQUIREMENTS:
-    - NO fluff, NO generic filler, NO empty hype ("stop scrolling", "you won't believe").
-    - Start immediately with hard facts, specific technical data, numbers, dates, or mechanisms.
-    - Pack the body with 4 distinct, concrete, educational data points or architectural explanations.
-    - Target word count: 220 to 260 words (ensuring 75-90 seconds of continuous voiceover).
+    STRUCTURE REQUIREMENTS:
+    1. HOOK (First 3-5 seconds): High-retention, punchy, engaging attention grabber.
+    2. BODY (Middle 60-70 seconds): Packed with hardcore technical facts, data points, statistics, benchmarks, and architectural explanations (no fluff, pure value).
+    3. CTA (Last 5 seconds): Engaging call to action to subscribe/follow for daily deep dives.
     
     Structure your response strictly with these headers:
-    HOOK: (A punchy, fact-based opening statement with a specific data point or metric, max 15 words)
+    HOOK: (Punchy attention grabber, max 15 words)
     BODY: (Deep informational breakdown with 4 concrete technical facts, statistics, or case details across 6-8 dense sentences)
-    CTA: (Brief professional call to action to subscribe for deep-dive tech analyses)
+    CTA: (Engaging call to action)
     TAGS: (Comma separated hashtags #shorts #ai #technology)
     """
     
@@ -54,24 +53,19 @@ def generate_script(topic_title: str = None):
                 elif "TAGS:" in line:
                     tags = line.replace("TAGS:", "").strip()
         except Exception as e:
-            logger.warning(f"Gemini API failed: {e}. Using dynamic AI fallback generator.")
+            logger.warning(f"Gemini API failed: {e}. Using balanced fallback generator.")
             
     if not hook or not body:
         fallbacks = [
             {
-                "hook": f"OpenAI's new reasoning architecture processes 128,000 tokens with zero loss in context retrieval.",
+                "hook": f"Stop scrolling! OpenAI's new reasoning architecture just changed software development forever.",
                 "body": f"Unlike traditional autoregressive transformers that suffer from attention degradation over long sequences, this new model introduces a hierarchical memory cache. By splitting context into compressed semantic vectors, it cuts inference latency by 42 percent while maintaining 99.4 percent benchmark accuracy on complex code generation. Furthermore, memory footprint during execution drops from 80 gigabytes down to just 22 gigabytes on standard H100 clusters. This structural breakthrough allows autonomous agents to ingest entire enterprise codebases in under three seconds, executing multi-file refactoring without human supervision.",
-                "cta": "Subscribe for deep architectural breakdowns of modern AI systems."
+                "cta": "Hit subscribe right now so you never miss out on tomorrow's tech breakthrough!"
             },
             {
-                "hook": f"Quantum error correction just crossed the physical threshold required for fault-tolerant scaling.",
+                "hook": f"You won't believe how close quantum computers are to breaking modern encryption!",
                 "body": f"Researchers recently demonstrated 48 logical qubits operating simultaneously with a logical error rate lower than any physical component. By utilizing Majorana zero modes embedded in topological superconductor nanowires, the system actively suppresses phase-flip and bit-flip noise without exponentially increasing overhead. This eliminates the need for millions of noisy physical qubits previously thought mandatory for cryptography breaking. Commercial deployment schedules have consequently accelerated by nearly four years, targeting secure financial transactions by 2028.",
-                "cta": "Subscribe for rigorous analyses of quantum computing milestones."
-            },
-            {
-                "hook": f"Humanoid robotics has officially achieved sub-millisecond tactile feedback across five-fingered hands.",
-                "body": f"Recent hardware integrations combine optical elastomer skin sensors with decentralized neural networks running locally on edge NPUs. Each fingertip samples pressure and shear forces at 1,000 Hertz, enabling dynamic slip correction and delicate object manipulation previously restricted to biological tissue. Power consumption has simultaneously dropped to 350 watts during peak load thanks to custom gallium nitride motor controllers. These advancements allow robots to assemble delicate electronics in unstructured environments without prior spatial mapping.",
-                "cta": "Subscribe to follow real-world robotics engineering breakthroughs."
+                "cta": "Drop a comment and follow to stay ahead of the AI wave!"
             }
         ]
         chosen = random.choice(fallbacks)
@@ -96,7 +90,7 @@ def generate_script(topic_title: str = None):
     script_id = script_obj.id
     session.close()
     
-    logger.info(f"Generated script ID {script_id} successfully (Length: {len(full_script)} chars).")
+    logger.info(f"Generated balanced script ID {script_id} successfully (Length: {len(full_script)} chars).")
     return {
         "id": script_id,
         "title": topic_title,
