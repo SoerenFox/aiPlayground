@@ -13,18 +13,19 @@ if GEMINI_KEY and GEMINI_KEY != "your_gemini_api_key_here":
 def generate_script(topic_title: str = None):
     session = SessionLocal()
     if not topic_title:
-        trend = session.query(TrendItem).order_by(TrendItem.id.desc()).first()
-        topic_title = trend.title if trend else "Why Artificial Intelligence is Rewriting the Rules of Human Creativity"
+        trend = session.query(TrendItem.title).all()
+        topic_title = random.choice(trend)[0] if trend else "Why Artificial Intelligence is Rewriting the Rules of Human Creativity"
     
-    logger.info(f"Generating 30-60s YouTube Short script for: '{topic_title}'")
+    logger.info(f"Generating 45-60s YouTube Short script for: '{topic_title}'")
     
     prompt = f"""
     You are an expert viral short-form video creator (YouTube Shorts, TikTok, Reels).
-    Write a high-retention 40-second script about: "{topic_title}".
+    Write a high-retention 50 to 60-second script about: "{topic_title}".
+    Make it detailed, engaging, fast-paced, and comprehensive so it takes at least 50 seconds to read aloud (around 130-150 words).
     
     Structure your response strictly with these headers:
     HOOK: (A powerful 3-second attention grabber, max 15 words)
-    BODY: (The core value, fast-paced insight, 3 short engaging sentences)
+    BODY: (Detailed body paragraphs, explaining the core value and insights in depth across 5-6 engaging sentences)
     CTA: (Call to action to subscribe/follow for more daily AI insights)
     TAGS: (Comma separated hashtags #shorts #ai #technology)
     """
@@ -52,20 +53,20 @@ def generate_script(topic_title: str = None):
             
     if not hook or not body:
         hooks = [
-            f"Stop scrolling! {topic_title} is moving faster than anyone realizes.",
-            f"This changes everything about {topic_title[:30]}...",
-            f"Most people are completely ignoring this massive shift in {topic_title[:25]}.",
-            f"You won't believe what just happened regarding {topic_title[:30]}!"
+            f"Stop scrolling! Everything you thought you knew about {topic_title} is completely wrong.",
+            f"This brand new breakthrough in {topic_title[:30]} changes the entire industry overnight.",
+            f"Most people are blind to how fast {topic_title[:25]} is evolving right now.",
+            f"You will not believe what researchers just uncovered regarding {topic_title[:30]}!"
         ]
         bodies = [
-            "Industry leaders are scrambling behind closed doors. New capabilities are being unlocked every single day. If you aren't paying attention right now, you risk getting left behind.",
-            "The numbers speak for themselves. Efficiency is skyrocketing while costs plummet. Experts predict this will redefine our daily workflows before the year ends.",
-            "What used to take months now happens in seconds. The barrier to entry has completely vanished. Those who adapt early will capture all the upside."
+            f"For years, experts claimed this level of advancement was decades away. But new milestones in {topic_title[:25]} have shattered every single timeline. Companies and laboratories are racing to deploy these systems before competitors gain the upper hand. The efficiency gains alone are mind-blowing, reducing hours of work into mere seconds while unlocking entirely new creative and technical possibilities.",
+            f"Behind closed doors, industry giants are completely restructuring their roadmaps around this revelation. What makes this particular breakthrough so revolutionary is its adaptability and raw speed. Analysts are already predicting a massive shift in market dominance over the next twelve months. If you fail to understand how this impacts your workflow today, catching up tomorrow will be nearly impossible.",
+            f"The implications go far beyond what meets the eye. Early testers report unprecedented performance leaps that defy conventional computing limits. As open-source communities and enterprise labs alike adopt these frameworks, we are witnessing the birth of a brand new technological era. Staying ahead of this curve is no longer optional—it is the ultimate competitive advantage."
         ]
         ctas = [
-            "Hit subscribe right now so you never miss out on the future!",
-            "Drop a comment and follow for your daily tech breakthrough!",
-            "Save this video and follow for more cutting-edge AI updates!"
+            "Hit subscribe right now so you never miss out on tomorrow's breakthrough!",
+            "Drop your thoughts in the comments and follow for your daily tech edge!",
+            "Save this video and follow right now to stay ahead of the AI wave!"
         ]
         hook = random.choice(hooks)
         body = random.choice(bodies)
@@ -88,7 +89,7 @@ def generate_script(topic_title: str = None):
     script_id = script_obj.id
     session.close()
     
-    logger.info(f"Generated script ID {script_id} successfully.")
+    logger.info(f"Generated script ID {script_id} successfully (Length: {len(full_script)} chars).")
     return {
         "id": script_id,
         "title": topic_title,

@@ -60,6 +60,9 @@ def render_video(script_id: int = None):
     if not bg_clip:
         bg_clip = ColorClip(size=(1080, 1920), color=(15, 23, 42)).with_duration(duration)
     
+    # Ensure background video has NO audio so it doesn't conflict with voiceover
+    bg_clip = bg_clip.without_audio()
+    
     # Create Title/Hook text overlay (MoviePy 2.x compatible)
     try:
         txt_clip = TextClip(
@@ -77,12 +80,13 @@ def render_video(script_id: int = None):
         logger.warning(f"TextClip failed ({e}), rendering background video without text.")
         video = bg_clip
         
+    # Explicitly bind the voiceover audio to the final composite video clip
     video = video.with_audio(audio_clip)
     
     output_filename = f"short_{script.id}.mp4"
     output_path = os.path.join(OUTPUT_DIR, output_filename)
     
-    logger.info(f"Rendering video to {output_path}...")
+    logger.info(f"Rendering video to {output_path} (Duration: {duration:.1f}s)...")
     video.write_videofile(
         output_path, 
         fps=24, 
