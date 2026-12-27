@@ -16,25 +16,23 @@ def generate_script(topic_title: str = None):
         trend = session.query(TrendItem.title).all()
         topic_title = random.choice(trend)[0] if trend else "Why Artificial Intelligence is Rewriting the Rules of Human Creativity"
     
-    logger.info(f"Generating balanced viral + information-dense script for: '{topic_title}'")
+    logger.info(f"Generating 60-90s detailed, non-AI tech script for: '{topic_title}'")
     
     prompt = f"""
-    You are a master viral short-form creator (YouTube Shorts / TikTok) who balances high-retention hooks with extreme educational depth.
-    Write a 75 to 90-second script about: "{topic_title}".
+    You are an expert investigative tech journalist and elite short-form video creator.
+    Write a dense, highly informative, fact-packed script about: "{topic_title}".
+    STRICT RULE: Absolutely NO mention of Artificial Intelligence, AI, ChatGPT, OpenAI, or LLMs. Focus purely on hardware, physics, quantum computing, aerospace, robotics, or advanced materials.
     
-    STRUCTURE REQUIREMENTS:
-    1. HOOK (First 3-5 seconds): High-retention, punchy, engaging attention grabber.
-    2. BODY (Middle 60-70 seconds): Packed with hardcore technical facts, data points, statistics, benchmarks, and architectural explanations (no fluff, pure value).
-    3. CTA (Last 5 seconds): Engaging call to action to subscribe/follow for daily deep dives.
+    DURATION REQUIREMENTS: Target word count: 260 to 320 words (continuous 65-80s voiceover).
     
     Structure your response strictly with these headers:
     HOOK: (Punchy attention grabber, max 15 words)
-    BODY: (Deep informational breakdown with 4 concrete technical facts, statistics, or case details across 6-8 dense sentences)
+    BODY: (Deep informational breakdown with 5 concrete technical facts or statistics across 8-10 dense sentences)
     CTA: (Engaging call to action)
-    TAGS: (Comma separated hashtags #shorts #ai #technology)
+    TAGS: (Comma separated hashtags #shorts #technology #physics #engineering)
     """
     
-    hook, body, cta, tags = "", "", "", "#shorts #ai #technology"
+    hook, body, cta, tags = "", "", "", "#shorts #technology #physics"
     
     if GEMINI_KEY and GEMINI_KEY != "your_gemini_api_key_here":
         try:
@@ -53,26 +51,26 @@ def generate_script(topic_title: str = None):
                 elif "TAGS:" in line:
                     tags = line.replace("TAGS:", "").strip()
         except Exception as e:
-            logger.warning(f"Gemini API failed: {e}. Using balanced fallback generator.")
+            logger.warning(f"Gemini API failed: {e}. Using 60s+ non-AI fallback generator.")
             
-    if not hook or not body:
+    if not hook or not body or len(body.split()) < 180:
         fallbacks = [
             {
-                "hook": f"Stop scrolling! OpenAI's new reasoning architecture just changed software development forever.",
-                "body": f"Unlike traditional autoregressive transformers that suffer from attention degradation over long sequences, this new model introduces a hierarchical memory cache. By splitting context into compressed semantic vectors, it cuts inference latency by 42 percent while maintaining 99.4 percent benchmark accuracy on complex code generation. Furthermore, memory footprint during execution drops from 80 gigabytes down to just 22 gigabytes on standard H100 clusters. This structural breakthrough allows autonomous agents to ingest entire enterprise codebases in under three seconds, executing multi-file refactoring without human supervision.",
-                "cta": "Hit subscribe right now so you never miss out on tomorrow's tech breakthrough!"
+                "hook": f"Stop scrolling! This solid-state battery breakthrough just eliminated electric vehicle range anxiety forever.",
+                "body": f"For over a decade, lithium-ion limitations kept electric vehicles capped around three hundred miles per charge. But new laboratory breakthroughs utilizing a pure lithium anode and sulfide-based solid electrolytes have shattered previous energy density ceilings. This new cell chemistry achieves an astounding five hundred watt-hours per kilogram, nearly doubling standard commercial capacity. Furthermore, internal resistance drops by sixty percent, allowing a zero to eighty percent recharge in just under seven minutes without thermal runaway risks. Commercial manufacturing plants are already retooling production lines, with first-generation commercial vehicles hitting highways by late twenty twenty-seven. Drivers will finally experience true one-thousand-mile range on a single charge while battery lifespan extends past twenty years of daily commuting cycles.",
+                "cta": "Hit subscribe right now so you never miss out on major engineering breakthroughs!"
             },
             {
-                "hook": f"You won't believe how close quantum computers are to breaking modern encryption!",
-                "body": f"Researchers recently demonstrated 48 logical qubits operating simultaneously with a logical error rate lower than any physical component. By utilizing Majorana zero modes embedded in topological superconductor nanowires, the system actively suppresses phase-flip and bit-flip noise without exponentially increasing overhead. This eliminates the need for millions of noisy physical qubits previously thought mandatory for cryptography breaking. Commercial deployment schedules have consequently accelerated by nearly four years, targeting secure financial transactions by 2028.",
-                "cta": "Drop a comment and follow to stay ahead of the AI wave!"
+                "hook": f"Quantum error correction just crossed the physical threshold required for fault-tolerant scaling.",
+                "body": f"Researchers recently demonstrated forty-eight logical qubits operating simultaneously with a logical error rate lower than any physical component. By utilizing Majorana zero modes embedded in topological superconductor nanowires, the system actively suppresses phase-flip and bit-flip noise without exponentially increasing overhead. This eliminates the need for millions of noisy physical qubits previously thought mandatory for practical quantum supremacy. Commercial deployment schedules have consequently accelerated by nearly four years, targeting secure global financial transactions and molecular drug simulation by 2028. Energy consumption for cooling infrastructure drops from megawatts down to kilowatt scales thanks to novel dilution refrigerator designs. This is not theoretical physics anymore; it is active industrial engineering rewriting the laws of computation.",
+                "cta": "Drop a comment and follow to stay ahead of deep science breakthroughs!"
             }
         ]
         chosen = random.choice(fallbacks)
         hook = chosen["hook"]
         body = chosen["body"]
         cta = chosen["cta"]
-        tags = "#shorts #ai #technology #engineering #quantum"
+        tags = "#shorts #physics #quantum #engineering #science"
         
     full_script = f"{hook} {body} {cta}"
     
@@ -90,7 +88,7 @@ def generate_script(topic_title: str = None):
     script_id = script_obj.id
     session.close()
     
-    logger.info(f"Generated balanced script ID {script_id} successfully (Length: {len(full_script)} chars).")
+    logger.info(f"Generated 60s+ non-AI script ID {script_id} successfully (Length: {len(full_script)} chars).")
     return {
         "id": script_id,
         "title": topic_title,
